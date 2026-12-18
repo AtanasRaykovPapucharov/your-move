@@ -71,11 +71,18 @@ body {
   .brand-text { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
 }
 .header-stats { display: flex; gap: 6px; }
-.lang-btn {
-  font-weight: 700; font-size: 13px; padding: 0 10px;
-  span { opacity: .45; transition: opacity .2s; }
-  span.on { opacity: 1; color: var(--c-p1); }
-  .sep { margin: 0 3px; }
+.lang-switch {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  button {
+    all: unset; box-sizing: border-box; cursor: pointer; min-width: 38px; height: 28px; padding: 0 10px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 12.5px; letter-spacing: .03em; color: var(--text); opacity: .8;
+    transition: background-color .2s, color .2s, opacity .2s, box-shadow .2s;
+    &:hover { opacity: 1; background: color-mix(in srgb, var(--c-p1) 12%, transparent); }
+    &:focus-visible { outline: 2px solid var(--c-p1); outline-offset: 1px; }
+    &.on { opacity: 1; background: var(--c-p1); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--c-p1) 45%, transparent); }
+  }
 }
 .app-drawer {
   background: var(--surface) !important;
@@ -118,6 +125,7 @@ body {
 .node-enter-active, .node-leave-active { transition: opacity .28s ease, transform .28s ease; }
 .node-enter-from { opacity: 0; transform: translateY(14px); }
 .node-leave-to { opacity: 0; transform: translateY(-6px); }
+.node-leave-active { pointer-events: none; }
 .fade-enter-active, .fade-leave-active { transition: opacity .3s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
@@ -528,3 +536,9 @@ html.no-motion .ink-svg * { animation: none !important; }
 *::-webkit-scrollbar-corner { background: transparent; }
 *::-webkit-scrollbar-button { display: none; }
 .xs-stats::-webkit-scrollbar { display: none; }
+
+.ink-scene.paused .ink-svg * { animation-play-state: paused !important; }
+
+// Edge labels in game trees get a halo so the branch lines don't cross the text
+.tree-svg .lbl text { paint-order: stroke; stroke: color-mix(in srgb, #00acc1 8%, var(--surface)); stroke-width: 5px; stroke-linejoin: round; }
+.tree-svg-lab .lbl text { paint-order: stroke; stroke: var(--surface-2); stroke-width: 5px; stroke-linejoin: round; }

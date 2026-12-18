@@ -57,7 +57,7 @@ export function ground (theme, size = 30, withGrid = true) {
 export function label (text, theme, { size = 64, color, bg = true, scale = 1, bold = true } = {}) {
   const cvs = document.createElement('canvas')
   const ctx = cvs.getContext('2d')
-  const font = `${bold ? '700' : '500'} ${size}px Roboto, "Segoe UI", sans-serif`
+  const font = `${bold ? '700' : '500'} ${size}px "Manrope Variable", "Segoe UI", Roboto, sans-serif`
   ctx.font = font
   const w = Math.ceil(ctx.measureText(text).width) + size
   const h = Math.ceil(size * 1.6)

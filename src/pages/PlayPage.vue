@@ -39,7 +39,7 @@
           <template v-if="node.type === 'story'">
             <StoryText :text="node.text" />
             <div v-if="choices.length" class="choices">
-              <button v-for="(c, i) in choices" :key="i" type="button" class="choice" @click="game.choose(c)">
+              <button v-for="(c, i) in choices" :key="i" type="button" class="choice" @click="pick(c)">
                 <span class="choice-n">{{ i + 1 }}</span>
                 <span class="choice-t">{{ fmtx(L(c.text)) }}</span>
                 <span v-if="c.effects" class="choice-fx">
@@ -48,7 +48,7 @@
               </button>
             </div>
             <div v-else class="row justify-end q-mt-lg">
-              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="game.goto(node.next)" />
+              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="advance(node)" />
             </div>
           </template>
 
@@ -57,14 +57,14 @@
             <h2 class="lesson-title">{{ fmtx(L(node.title)) }}</h2>
             <div class="lesson" v-html="fmtx(L(node.body))" />
             <div class="row justify-end q-mt-lg">
-              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="game.goto(node.next)" />
+              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="advance(node)" />
             </div>
           </template>
 
           <!-- QUIZ -->
           <template v-else-if="node.type === 'quiz'">
             <h2 class="lesson-title"><q-icon name="quiz" color="secondary" /> {{ L(node.title) }}</h2>
-            <QuizBlock :quiz-key="node.key" :questions="node.questions" @done="game.goto(node.next)" />
+            <QuizBlock :quiz-key="node.key" :questions="node.questions" @done="advance(node)" />
           </template>
 
           <!-- TASK -->
@@ -72,7 +72,7 @@
             <h2 class="lesson-title"><q-icon name="edit_note" color="accent" /> {{ fmtx(L(node.title)) }}</h2>
             <TaskBlock :node="node" :task-key="node.key" />
             <div class="row justify-end q-mt-lg">
-              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="game.goto(node.next)" />
+              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="advance(node)" />
             </div>
           </template>
 
@@ -82,7 +82,7 @@
             <p class="lab-intro">{{ L(node.intro) }}</p>
             <LabHost :lab="node.lab" :preset="node.preset" />
             <div class="row justify-end q-mt-lg">
-              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="game.goto(node.next)" />
+              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.next')" no-caps @click="advance(node)" />
             </div>
           </template>
 
@@ -103,7 +103,7 @@
             <p class="teaser"><q-icon name="auto_awesome" color="secondary" /> {{ L(node.teaser) }}</p>
             <div class="row justify-between q-mt-md q-gutter-sm">
               <q-btn flat rounded color="primary" icon="map" :label="t('play.toMap')" to="/map" no-caps />
-              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.nextChapter')" no-caps @click="game.goto(node.next)" />
+              <q-btn unelevated rounded color="primary" icon-right="arrow_forward" :label="t('play.nextChapter')" no-caps @click="advance(node)" />
             </div>
           </template>
 
@@ -195,17 +195,29 @@ const typeLabel = computed(() => t(typeMeta[node.value?.type]?.[1] || 'play.stor
 
 watch(() => game.chapter + game.node, () => window.scrollTo({ top: 0, behavior: 'smooth' }))
 
+// Guard against double activation: a click on a node that is already leaving (or a second click
+// in the same frame) must not apply effects twice or advance from the *new* node.
+function pick (c) {
+  if (!node.value?.choices?.includes(c)) return
+  game.choose(c)
+}
+function advance (from) {
+  if (from !== node.value || !from.next) return
+  game.goto(from.next)
+}
+
 function restart () {
   $q.dialog({ message: t('home.confirmNew'), cancel: { flat: true, label: t('common.cancel') }, ok: { label: t('common.yes'), color: 'primary', unelevated: true } })
     .onOk(() => { game.resetAll(); router.push('/') })
 }
 
 function onKey (e) {
-  if (e.target.closest('input, textarea')) return
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.target.closest('input, textarea, button, a, [role="button"], .q-btn')) return
   if (node.value?.type === 'story') {
     const n = Number(e.key)
-    if (n >= 1 && n <= choices.value.length) game.choose(choices.value[n - 1])
-    else if (e.key === 'Enter' && !choices.value.length && node.value.next) game.goto(node.value.next)
+    if (n >= 1 && n <= choices.value.length) pick(choices.value[n - 1])
+    else if (e.key === 'Enter' && !choices.value.length) advance(node.value)
   }
 }
 onMounted(() => window.addEventListener('keydown', onKey))

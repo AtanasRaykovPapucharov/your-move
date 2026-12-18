@@ -3,8 +3,8 @@ import { key, ex, warn } from './helpers'
 const treeSvg = (labels) => `
 <div class="tree-svg"><svg viewBox="0 0 360 210" role="img" aria-label="game tree">
   <g class="edges">
-    <line x1="180" y1="30" x2="90" y2="100"/><line x1="180" y1="30" x2="270" y2="100" class="best"/>
-    <line x1="90" y1="100" x2="45" y2="175"/><line x1="90" y1="100" x2="135" y2="175" class="best"/>
+    <line x1="180" y1="30" x2="90" y2="100" class="best"/><line x1="180" y1="30" x2="270" y2="100"/>
+    <line x1="90" y1="100" x2="45" y2="175" class="best"/><line x1="90" y1="100" x2="135" y2="175"/>
     <line x1="270" y1="100" x2="225" y2="175" class="best"/><line x1="270" y1="100" x2="315" y2="175"/>
   </g>
   <g class="nodes">
@@ -128,7 +128,7 @@ ${warn('But people aren’t like that', '<p>In thousands of experiments worldwid
         bg: `
 ${key('Празна заплаха', '<p>Заплаха, която не би изпълнил, когато дойде моментът. „Ако не ми дадеш колата, ще се самоубия от скука“ — празна. Обратната индукция ги изчиства: гледаш какво ще е рационално <i>тогава</i>, а не какво се казва <i>сега</i>.</p>')}
 ${ex('Как правиш заплахата достоверна', `<ul class="pretty">
-<li><b>Изгаряш мостовете.</b> Кортес изгаря корабите си — войниците няма как да отстъпят.</li>
+<li><b>Изгаряш мостовете.</b> Кортес потапя корабите си (1519) — войниците няма как да отстъпят.</li>
 <li><b>Репутация.</b> Ако бай Жоро знае, че веднъж си отказал, следващия път ще ти повярва.</li>
 <li><b>Външна опция.</b> Покана от друг клуб прави отказа реален.</li>
 <li><b>Публично обещание.</b> Ако си казал на всички, отстъплението ти коства лице.</li></ul>`)}
@@ -136,7 +136,7 @@ ${key('Предимство на първия ход', '<p>В много игр�
         en: `
 ${key('Empty threat', '<p>A threat you wouldn’t carry out when the moment comes. “Give me the car or I’ll die of boredom” — empty. Backward induction filters them out: look at what will be rational <i>then</i>, not at what is said <i>now</i>.</p>')}
 ${ex('Making a threat credible', `<ul class="pretty">
-<li><b>Burn the bridges.</b> Cortés burns his ships — the soldiers cannot retreat.</li>
+<li><b>Burn the bridges.</b> Cortés scuttles his ships (1519) — the soldiers cannot retreat.</li>
 <li><b>Reputation.</b> If Zhoro knows you refused once, he’ll believe you next time.</li>
 <li><b>Outside option.</b> An offer from another club makes refusing real.</li>
 <li><b>Public commitment.</b> If you told everyone, backing down costs face.</li></ul>`)}

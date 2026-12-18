@@ -253,7 +253,7 @@ export const concepts = {
     root.add(ground(theme, 18))
     const nodes = [V(0, 5, 0), V(-2.6, 3, 0), V(2.6, 3, 0), V(-3.8, 0.9, 0), V(-1.4, 0.9, 0), V(1.4, 0.9, 0), V(3.8, 0.9, 0)]
     const edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
-    const best = new Set(['0-2', '1-4', '2-5'])
+    const best = new Set(['0-1', '1-3', '2-5'])
     const edgeMeshes = edges.map(([a, b]) => {
       const A = nodes[a], B = nodes[b]
       const len = A.distanceTo(B)
@@ -271,7 +271,7 @@ export const concepts = {
     const pays = data?.leaves || ['700,100', '0,0', '400,400', '0,0']
     pays.forEach((t, i) => { const l = label(`(${t})`, theme, { size: 40 }); l.position.copy(nodes[3 + i]).add(V(0, -0.8, 0)); root.add(l) })
     const ball = mesh(new THREE.SphereGeometry(0.18, 12, 8), glowMat(theme.glow, 1.4)); root.add(ball)
-    const path = [nodes[3 + 2], nodes[2], nodes[0]] // backward: leaf → node → root
+    const path = [nodes[3], nodes[1], nodes[0]] // backward induction: chosen leaf → P2 node → root
     return {
       cameraPos: V(0, 3.5, 11), lookAt: V(0, 2.8, 0), spin: 0.03,
       update (t) {
@@ -279,7 +279,7 @@ export const concepts = {
         const seg = k < 0.5 ? 0 : 1, f = (k % 0.5) * 2
         ball.position.lerpVectors(path[seg], path[seg + 1], f)
         edgeMeshes.forEach(e => {
-          const on = best.has(e.userData.key) && (e.userData.key === '0-2' ? k > 0.5 : true)
+          const on = best.has(e.userData.key) && (e.userData.key === '0-1' ? k > 0.5 : true)
           e.material.color.setHex(on ? theme.accent : theme.groundLine)
           e.material.emissive.setHex(on ? theme.accent : 0x000000)
           e.material.emissiveIntensity = on ? 0.5 : 0

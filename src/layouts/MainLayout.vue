@@ -1,5 +1,5 @@
 <template>
-  <q-layout view="hHh lpR fFf">
+  <q-layout view="hHh LpR fFf">
     <q-header class="app-header" bordered>
       <q-toolbar class="q-px-sm">
         <q-btn flat round dense icon="menu" class="gt-sm" :aria-label="t('nav.menu')" @click="drawer = !drawer" />
@@ -17,9 +17,10 @@
         <div v-if="game.started" class="header-stats gt-xs">
           <StatPill v-for="k in headerStats" :key="k" :stat="k" compact />
         </div>
-        <q-btn flat dense rounded no-caps class="lang-btn q-ml-sm" :aria-label="t('lang.toggle')" @click="settings.toggleLang()">
-          <span :class="{ on: settings.lang === 'bg' }">БГ</span><span class="sep">/</span><span :class="{ on: settings.lang === 'en' }">EN</span>
-        </q-btn>
+        <div class="lang-switch q-ml-sm" role="radiogroup" :aria-label="t('lang.toggle')">
+          <button v-for="l in ['bg', 'en']" :key="l" type="button" role="radio" :aria-checked="settings.lang === l"
+                  :class="{ on: settings.lang === l }" :title="t('lang.' + l)" @click="settings.setLang(l)">{{ l === 'bg' ? 'БГ' : 'EN' }}</button>
+        </div>
         <q-btn flat round dense :icon="settings.dark ? 'light_mode' : 'dark_mode'" :aria-label="t('theme.toggle')" @click="settings.toggleDark()">
           <q-tooltip>{{ settings.dark ? t('theme.light') : t('theme.dark') }}</q-tooltip>
         </q-btn>
@@ -73,8 +74,8 @@ const headerStats = ['knowledge', 'project', 'social', 'love', 'band', 'energy']
 
 const nav = [
   { to: '/', icon: 'home', label: 'nav.home' },
-  { to: '/map', icon: 'map', label: 'nav.map' },
   { to: '/play', icon: 'auto_stories', label: 'nav.play' },
+  { to: '/map', icon: 'map', label: 'nav.map' },
   { to: '/notebook', icon: 'menu_book', label: 'nav.notebook' },
   { to: '/lab', icon: 'science', label: 'nav.lab' },
   { to: '/profile', icon: 'person', label: 'nav.profile' }
