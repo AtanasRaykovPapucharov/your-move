@@ -10,6 +10,22 @@
     <meta name="theme-color" content="#3d5afe">
     <meta name="viewport" content="width=device-width, initial-scale=1<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, viewport-fit=cover<% } %>">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+      <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/yourmove/ -->
+    <link rel="canonical" href="https://gamebookhub.com/yourmove/" />
+    <meta property="og:url" content="https://gamebookhub.com/yourmove/" />
+    <meta property="og:image" content="https://gamebookhub.com/og/your-move.jpg" />
+    <script>
+      // пазачът (middleware.js) слага ?gbh_c=1 при пренасочване от служебния адрес – махаме го от адреса
+      ;(function () {
+        try {
+          var u = new URL(location.href)
+          if (u.searchParams.has('gbh_c')) {
+            u.searchParams.delete('gbh_c')
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <!-- quasar:entry-point -->

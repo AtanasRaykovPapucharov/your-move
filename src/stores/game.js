@@ -1,6 +1,7 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { chapters, getNode, chapterById } from 'src/content'
 import { achievements } from 'src/content/achievements'
+import { reportEnding } from '../hub.js'
 
 const KEY = 'gtq-save-v1'
 const clamp = v => Math.max(0, Math.min(100, Math.round(v)))
@@ -142,6 +143,7 @@ export const useGameStore = defineStore('game', {
     unlock (id) {
       if (!this.achievements.includes(id) && achievements[id]) {
         this.achievements.push(id)
+        reportEnding(id) // Game Book Hub: трофей в профила
         this.toasts.push({ id: Math.random(), achievement: id })
       }
     },
