@@ -2,7 +2,7 @@
   <q-layout view="hHh LpR fFf">
     <q-header class="app-header" bordered>
       <q-toolbar class="q-px-sm">
-        <HubBack />
+        <gbh-hub-link></gbh-hub-link>
         <q-btn flat round dense icon="menu" class="gt-sm" :aria-label="t('nav.menu')" @click="drawer = !drawer" />
         <router-link to="/" class="brand">
           <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -58,7 +58,6 @@
 </template>
 
 <script setup>
-import HubBack from '../components/HubBack.vue'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
