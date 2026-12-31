@@ -15,12 +15,14 @@ export default {
     f4t: 'Your game', f4d: 'At the end — the expo. Whether you make it is up to you.',
     curriculum: 'What you will learn'
   },
-  map: { title: 'Course map', locked: 'Locked', done: 'Completed', inProgress: 'In progress', play: 'Read', replay: 'Replay', topics: 'Topics' },
+  map: { readTime: '~{n} min', questions: '{n} question | {n} questions', tasks: '{n} problem | {n} problems', title: 'Course map', locked: 'Locked', done: 'Completed', inProgress: 'In progress', play: 'Read', replay: 'Replay', topics: 'Topics' },
   play: {
     next: 'Next', back: 'Back', continue: 'Continue', chapterDone: 'Chapter complete!', nextChapter: 'Next chapter',
     toMap: 'To the course', theory: 'Theory', quiz: 'Quiz', task: 'Problem', lab: 'Lab', story: 'Story',
     example: 'Example', keyIdea: 'Key idea', drag: 'Drag to rotate', notStarted: 'You have not started the story yet.',
-    restart: 'Start over', ending: 'The End', score: 'Score', certificate: 'Certificate'
+    restart: 'Start over', ending: 'The End', score: 'Score', certificate: 'Certificate',
+    replaying: 'You are replaying chapter {n}. Your progress is saved.', resume: 'Back to chapter {n}',
+    endingsFound: 'Endings found: {n} of 3', downloadCert: 'Download certificate (PNG)'
   },
   quiz: {
     check: 'Check', next: 'Next question', finish: 'Done', correct: 'Correct!', wrong: 'Not quite.',
@@ -37,14 +39,15 @@ export default {
     dominant: 'Dominant strategy', presets: 'Presets', reset: 'Reset', run: 'Run tournament', rounds: 'Rounds',
     noise: 'Noise (mistakes)', strategies: 'Strategies', points: 'points', step: 'Step', solve: 'Solve', expected: 'Expected payoff',
     probability: 'Probability', bestResponse: 'Best response', equilibriumMix: 'Equilibrium mix',
-    open: 'Open in the lab', tryIt: 'Try it yourself'
+    open: 'Open in the lab', tryIt: 'Try it yourself', random: 'Random game'
   },
-  notebook: { title: 'Notebook', empty: 'Lessons you complete will appear here.', glossary: 'Glossary', lessons: 'Lessons', search: 'Search a term' },
+  notebook: { title: 'Notebook', empty: 'Lessons you complete will appear here.', glossary: 'Glossary', lessons: 'Lessons', search: 'Search a term', practice: 'Practice', practiceEmpty: 'Practice unlocks after your first quiz.',
+    practiceHint: 'Mixed questions from the chapters you have reached ({n} in the bank). No points — training only.', newSet: 'New set', flashcards: 'Flashcards' },
   profile: {
     title: 'Profile', achievements: 'Achievements', quizzes: 'Quizzes', tasks: 'Problems solved', progress: 'Progress',
     settings: 'Settings', textSize: 'Text size', small: 'Small', medium: 'Medium', large: 'Large',
     motion: '3D animations', reset: 'Erase progress', resetConfirm: 'Are you sure? All progress will be erased.',
-    game: 'Your game', noGame: 'No title yet', export: 'Export save', import: 'Import save'
+    game: 'Your game', endings: 'Endings', noGame: 'No title yet', export: 'Export save', import: 'Import save'
   },
   common: { yes: 'Yes', no: 'No', cancel: 'Cancel', ok: 'OK', close: 'Close', of: 'of' }
 }

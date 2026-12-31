@@ -1,7 +1,7 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { chapters, getNode, chapterById } from 'src/content'
 import { achievements } from 'src/content/achievements'
-import { reportEnding } from '../hub.js'
+import { reportEnding, hubChapter, hubStatus, hubComplete } from '../hub.js'
 
 const KEY = 'gtq-save-v1'
 const clamp = v => Math.max(0, Math.min(100, Math.round(v)))
@@ -22,6 +22,8 @@ function freshState () {
     labs: {},
     history: [],
     achievements: [],
+    endings: [],
+    resume: null,
     toasts: [],
     updatedAt: null
   }
@@ -70,6 +72,14 @@ export const useGameStore = defineStore('game', {
       return { score, total, pct: total ? Math.round(100 * score / total) : 0 }
     },
     tasksSolved: s => Object.values(s.tasks).filter(v => v === 'solved').length,
+    /** 0–100: тестове 50%, задачи 25%, проект 25% (за сертификата и хъба) */
+    finalScore: s => {
+      let sc = 0, tot = 0
+      Object.values(s.quiz).forEach(q => { sc += q.score; tot += q.total })
+      const quizPct = tot ? sc / tot : 0
+      const tasks = Object.values(s.tasks).filter(v => v === 'solved').length / 7
+      return Math.round(100 * (0.5 * quizPct + 0.25 * Math.min(1, tasks) + 0.25 * s.stats.project / 100))
+    },
     overall: s => {
       const done = s.completed.length
       return Math.round(100 * done / chapters.length)
@@ -84,11 +94,14 @@ export const useGameStore = defineStore('game', {
     },
 
     newGame (name) {
-      const fresh = freshState()
-      Object.assign(this, fresh)
+      // endings found and achievements earned are a collection that survives a new playthrough
+      const keep = { endings: [...this.endings], achievements: [...this.achievements] }
+      Object.assign(this, freshState(), keep)
       this.started = true
       this.name = (name || '').trim() || 'Алекс'
       this.markVisited()
+      hubChapter(this.chapter)
+      this.reportStatus()
       this.persist()
     },
 
@@ -136,6 +149,8 @@ export const useGameStore = defineStore('game', {
       if (node.achieve) this.unlock(node.achieve)
       if (node.type === 'ending') {
         if (!this.completed.includes(this.chapter)) this.completed.push(this.chapter)
+        if (node.tier && !this.endings.includes(node.tier)) this.endings.push(node.tier)
+        if (first) hubComplete(this.finalScore)
         ;(node.epilogue || []).forEach(e => { if (e.achieve && e.if(this)) this.unlock(e.achieve) })
       }
     },
@@ -166,13 +181,40 @@ export const useGameStore = defineStore('game', {
       this.snapshot()
       if (effects) this.applyEffects(effects)
       if (set) Object.assign(this.flags, typeof set === 'function' ? set(this) : set)
-      const { ch, nd } = this.resolve(target)
-      if (ch !== this.chapter && !this.completed.includes(this.chapter)) {
+      let { ch, nd } = this.resolve(target)
+      const changed = ch !== this.chapter
+      if (changed && !this.completed.includes(this.chapter)) {
         this.completed.push(this.chapter)
+      }
+      // replay of an earlier chapter caught up with the saved position → return there
+      if (changed && this.resume && chapters.findIndex(c => c.id === ch) >= chapters.findIndex(c => c.id === this.resume.chapter)) {
+        ;({ chapter: ch, node: nd } = this.resume)
+        this.resume = null
       }
       this.chapter = ch
       this.node = nd
       this.markVisited()
+      if (changed) hubChapter(ch)
+      this.reportStatus()
+      this.persist()
+    },
+
+    /** „Докъде си стигнал“ в профила в хъба */
+    reportStatus () {
+      const c = chapterById(this.chapter)
+      if (!c) return
+      const pct = Math.round(100 * (this.completed.length + (this.completed.includes(this.chapter) ? 0 : this.chapterProgress(this.chapter))) / chapters.length)
+      hubStatus(`Глава ${c.num}: ${c.title.bg}`, `Chapter ${c.num}: ${c.title.en}`, Math.min(100, pct))
+    },
+
+    /** Back to where you were before replaying an earlier chapter */
+    resumeReplay () {
+      if (!this.resume) return
+      this.snapshot()
+      this.chapter = this.resume.chapter
+      this.node = this.resume.node
+      this.resume = null
+      this.reportStatus()
       this.persist()
     },
 
@@ -182,10 +224,17 @@ export const useGameStore = defineStore('game', {
 
     jumpToChapter (id) {
       if (!this.isUnlocked(id)) return
+      if (this.resume && id === this.resume.chapter) return this.resumeReplay()
       this.snapshot()
+      const from = chapters.findIndex(c => c.id === this.chapter), to = chapters.findIndex(c => c.id === id)
+      // replaying an earlier chapter: remember the furthest point so the reader can come back
+      if (to < from && !this.resume) this.resume = { chapter: this.chapter, node: this.node }
+      if (this.resume && to >= chapters.findIndex(c => c.id === this.resume.chapter)) this.resume = null
       this.chapter = id
       this.node = 'start'
       this.markVisited()
+      hubChapter(id)
+      this.reportStatus()
       this.persist()
     },
 

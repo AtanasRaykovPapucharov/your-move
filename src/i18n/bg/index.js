@@ -15,12 +15,14 @@ export default {
     f4t: 'Твоята игра', f4d: 'Накрая — изложението. Дали ще стигнете до него зависи от теб.',
     curriculum: 'Какво ще научиш'
   },
-  map: { title: 'Карта на курса', locked: 'Заключено', done: 'Завършено', inProgress: 'В процес', play: 'Чети', replay: 'Отново', topics: 'Теми' },
+  map: { readTime: '~{n} мин', questions: '{n} въпрос | {n} въпроса', tasks: '{n} задача | {n} задачи', title: 'Карта на курса', locked: 'Заключено', done: 'Завършено', inProgress: 'В процес', play: 'Чети', replay: 'Отново', topics: 'Теми' },
   play: {
     next: 'Напред', back: 'Назад', continue: 'Продължи', chapterDone: 'Глава завършена!', nextChapter: 'Следваща глава',
     toMap: 'Към курса', theory: 'Теория', quiz: 'Тест', task: 'Задача', lab: 'Лаборатория', story: 'История',
     example: 'Пример', keyIdea: 'Основна идея', drag: 'Влачи, за да въртиш', notStarted: 'Още не си започнал историята.',
-    restart: 'Започни отначало', ending: 'Край', score: 'Резултат', certificate: 'Сертификат'
+    restart: 'Започни отначало', ending: 'Край', score: 'Резултат', certificate: 'Сертификат',
+    replaying: 'Преиграваш глава {n}. Прогресът ти е запазен.', resume: 'Обратно към глава {n}',
+    endingsFound: 'Открити финали: {n} от 3', downloadCert: 'Изтегли сертификата (PNG)'
   },
   quiz: {
     check: 'Провери', next: 'Следващ въпрос', finish: 'Готово', correct: 'Вярно!', wrong: 'Не съвсем.',
@@ -37,14 +39,15 @@ export default {
     dominant: 'Доминантна стратегия', presets: 'Примери', reset: 'Нулирай', run: 'Пусни турнира', rounds: 'Рундове',
     noise: 'Шум (грешки)', strategies: 'Стратегии', points: 'точки', step: 'Стъпка', solve: 'Реши', expected: 'Очаквана печалба',
     probability: 'Вероятност', bestResponse: 'Най-добър отговор', equilibriumMix: 'Равновесен микс',
-    open: 'Отвори в лабораторията', tryIt: 'Пробвай сам'
+    open: 'Отвори в лабораторията', tryIt: 'Пробвай сам', random: 'Случайна игра'
   },
-  notebook: { title: 'Тетрадка', empty: 'Тук ще се появяват уроците, които си минал.', glossary: 'Речник', lessons: 'Уроци', search: 'Търси термин' },
+  notebook: { title: 'Тетрадка', empty: 'Тук ще се появяват уроците, които си минал.', glossary: 'Речник', lessons: 'Уроци', search: 'Търси термин', practice: 'Упражнения', practiceEmpty: 'Упражненията се отключват, след като минеш първия тест.',
+    practiceHint: 'Смесени въпроси от минатите глави ({n} в банката). Без точки — само за тренировка.', newSet: 'Нов тест', flashcards: 'Флаш карти' },
   profile: {
     title: 'Профил', achievements: 'Постижения', quizzes: 'Тестове', tasks: 'Решени задачи', progress: 'Прогрес',
     settings: 'Настройки', textSize: 'Размер на текста', small: 'Малък', medium: 'Среден', large: 'Голям',
     motion: '3D анимации', reset: 'Изтрий прогреса', resetConfirm: 'Сигурен ли си? Целият прогрес ще бъде изтрит.',
-    game: 'Играта ви', noGame: 'Още няма име', export: 'Експорт на запис', import: 'Импорт на запис'
+    game: 'Играта ви', endings: 'Финали', noGame: 'Още няма име', export: 'Експорт на запис', import: 'Импорт на запис'
   },
   common: { yes: 'Да', no: 'Не', cancel: 'Отказ', ok: 'Добре', close: 'Затвори', of: 'от' }
 }

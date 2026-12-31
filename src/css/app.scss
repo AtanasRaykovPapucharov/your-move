@@ -542,3 +542,28 @@ html.no-motion .ink-svg * { animation: none !important; }
 // Edge labels in game trees get a halo so the branch lines don't cross the text
 .tree-svg .lbl text { paint-order: stroke; stroke: color-mix(in srgb, #00acc1 8%, var(--surface)); stroke-width: 5px; stroke-linejoin: round; }
 .tree-svg-lab .lbl text { paint-order: stroke; stroke: var(--surface-2); stroke-width: 5px; stroke-linejoin: round; }
+
+// ---------- Additions (Dec 2026) ----------
+.resume-banner { background: color-mix(in srgb, var(--c-p1) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c-p1) 25%, transparent); color: var(--text); font-weight: 600; }
+.cert-endings { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; }
+.end-dot { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted);
+  &.on.gold { background: #ffb300; color: #3b2a00; } &.on.silver { background: #b0bec5; color: #1f2a30; } &.on.bronze { background: #bc8a5f; color: #fff; } }
+.endings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ending-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 8px; border-radius: 14px; background: var(--surface-2); color: var(--muted);
+  .ending-name { font-weight: 800; font-size: 13px; color: var(--text); line-height: 1.25; }
+  .ending-hint { font-size: 11.5px; line-height: 1.35; }
+  &.on.gold { background: color-mix(in srgb, #ffb300 18%, var(--surface)); .q-icon { color: #ff8f00; } }
+  &.on.silver { background: color-mix(in srgb, #90a4ae 22%, var(--surface)); .q-icon { color: #607d8b; } }
+  &.on.bronze { background: color-mix(in srgb, #bc8a5f 22%, var(--surface)); .q-icon { color: #a1887f; } } }
+@media (max-width: 420px) { .endings-grid { grid-template-columns: 1fr; } }
+.map-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.gloss.card {
+  all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: block; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 40px 14px 16px; min-height: 64px;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  .gloss-d { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s ease, opacity .25s, margin .25s; }
+  &:hover { border-color: var(--c-p1); transform: translateY(-2px); box-shadow: var(--shadow); }
+  &:focus-visible { outline: 3px solid color-mix(in srgb, var(--c-p1) 35%, transparent); }
+  &.flipped { border-color: var(--c-p1); background: color-mix(in srgb, var(--c-p1) 6%, var(--surface)); .gloss-d { max-height: 220px; opacity: 1; margin-top: 6px; } }
+}
+.gloss-flip { position: absolute; top: 14px; right: 14px; color: var(--muted); }

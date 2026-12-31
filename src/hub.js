@@ -24,3 +24,25 @@ export function reportSavedEndings(key = 'gtq-save-v1', field = 'achievements') 
     /* няма запис или е повреден */
   }
 }
+
+// ---- допълнителни отчети към профила в хъба (всички са безопасни без връзка) ----
+
+/** решен въпрос/задача – „вярно/грешно“ за отчета */
+export function hubTask (ref, correct) {
+  try { gbh.task(ref, correct) } catch { /* без връзка */ }
+}
+
+/** стигната глава */
+export function hubChapter (ref) {
+  try { gbh.chapter(ref) } catch { /* без връзка */ }
+}
+
+/** „докъде си стигнал“ – етикет на двата езика и процент */
+export function hubStatus (label, labelEn, percent) {
+  try { gbh.status({ label, label_en: labelEn, percent }) } catch { /* без връзка */ }
+}
+
+/** книгата е завършена с резултат 0–100 (сертификат в хъба за абонатите) */
+export function hubComplete (score) {
+  try { return gbh.complete(Math.max(0, Math.min(100, Math.round(score)))).catch(() => null) } catch { return Promise.resolve(null) }
+}

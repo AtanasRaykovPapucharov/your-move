@@ -10,6 +10,13 @@
     <meta name="theme-color" content="#3d5afe">
     <meta name="viewport" content="width=device-width, initial-scale=1<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, viewport-fit=cover<% } %>">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- earlier TLS handshakes: the hub API is called during boot when the book is opened from the hub -->
+    <link rel="preconnect" href="https://cnuswftyjhnbghkxkqup.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://gamebookhub.com">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ход на играта · Your Move">
+    <meta property="og:description" content="Книга-игра и интерактивен курс по Теория на игрите — история, уроци, тестове и 3D лаборатории. / A gamebook and interactive Game Theory course.">
+    <meta name="twitter:card" content="summary_large_image">
       <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/yourmove/ -->
     <link rel="canonical" href="https://gamebookhub.com/yourmove/" />
     <meta property="og:url" content="https://gamebookhub.com/yourmove/" />

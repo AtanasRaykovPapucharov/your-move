@@ -5,6 +5,7 @@
         <div class="lab-presets q-mb-sm">
           <q-chip v-for="(p, k) in presets" :key="k" clickable :outline="preset !== k" color="primary"
                   :text-color="preset === k ? 'white' : 'primary'" @click="load(k)">{{ L(p.name) }}</q-chip>
+          <q-chip clickable color="secondary" text-color="white" icon="casino" @click="randomGame">{{ t('lab.random') }}</q-chip>
         </div>
         <div class="matrix-edit" role="table" :aria-label="t('lab.nash')">
           <div class="me-row me-head">
@@ -78,6 +79,19 @@ const presets = {
 const preset = ref(props.preset in presets ? props.preset : 'pd')
 const cells = ref(JSON.parse(JSON.stringify(presets[preset.value].cells)))
 const cur = computed(() => presets[preset.value])
+
+function randomGame () {
+  const size = Math.random() < 0.5 ? 2 : 3
+  const lbl = n => Array.from({ length: n }, (_, i) => 'ABC'[i])
+  const r = () => Math.floor(Math.random() * 10) - 2
+  presets.rnd = {
+    name: { bg: 'Случайна', en: 'Random' }, rowName: '1', colName: '2',
+    rows: lbl(size), cols: lbl(size).map(x => x.toLowerCase()),
+    cells: Array.from({ length: size }, () => Array.from({ length: size }, () => [r(), r()]))
+  }
+  preset.value = null // force labels/headers to refresh even when re-rolling
+  load('rnd')
+}
 
 function load (k) {
   preset.value = k

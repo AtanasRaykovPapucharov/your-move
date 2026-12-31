@@ -11,7 +11,8 @@ export const sceneNames = Object.keys(SCENES)
  */
 export function createEngine (el, { scene: name = 'matrix', dark = false, data = null, motion = true, interactive = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+  // phones get a lower cap: big savings in fill rate for a barely visible difference
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 600 ? 1.5 : 1.75))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05

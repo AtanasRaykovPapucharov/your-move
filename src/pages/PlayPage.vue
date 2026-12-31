@@ -23,6 +23,14 @@
         </div>
       </div>
 
+      <q-banner v-if="game.resume" rounded dense class="resume-banner q-mb-md">
+        <template #avatar><q-icon name="history" color="primary" /></template>
+        {{ t('play.replaying', { n: chapter.num }) }}
+        <template #action>
+          <q-btn flat rounded no-caps color="primary" icon="redo" :label="t('play.resume', { n: resumeChapter?.num })" @click="game.resumeReplay()" />
+        </template>
+      </q-banner>
+
       <div class="xs-stats lt-sm">
         <StatPill v-for="(m, k) in STAT_META" :key="k" :stat="k" compact />
       </div>
@@ -129,6 +137,13 @@
                 <div><b>{{ game.achievements.length }}</b><span>{{ t('profile.achievements') }}</span></div>
               </div>
               <div class="cert-game"><q-icon name="sports_esports" /> {{ fmtx('{game}') }}</div>
+              <div class="cert-endings">
+                <span v-for="tier in ['gold', 'silver', 'bronze']" :key="tier" class="end-dot" :class="[tier, { on: game.endings.includes(tier) }]">
+                  <q-icon :name="game.endings.includes(tier) ? endingIcon[tier] : 'lock'" size="16px" />
+                </span>
+                <span class="text-caption text-muted q-ml-xs">{{ t('play.endingsFound', { n: game.endings.length }) }}</span>
+              </div>
+              <q-btn class="q-mt-md" unelevated rounded no-caps color="secondary" icon="download" :label="t('play.downloadCert')" :loading="certBusy" @click="saveCert" />
             </div>
             <div class="row justify-center q-gutter-sm q-mt-lg">
               <q-btn flat rounded color="primary" icon="person" :label="t('nav.profile')" to="/profile" no-caps />
@@ -145,7 +160,7 @@
 </template>
 
 <script setup>
-import { computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
@@ -159,7 +174,8 @@ import TaskBlock from 'components/TaskBlock.vue'
 import StatPill from 'components/StatPill.vue'
 import LabHost from 'components/labs/LabHost.vue'
 import { useGameStore, STAT_META } from 'stores/game'
-import { L as Lx, fmt } from 'src/content'
+import { L as Lx, fmt, chapterById } from 'src/content'
+import { downloadCertificate } from 'src/utils/certificate'
 
 const { t, locale } = useI18n()
 const $q = useQuasar()
@@ -169,6 +185,18 @@ const L = o => Lx(o, locale.value)
 const fmtx = s => fmt(s, game, locale.value)
 
 const chapter = computed(() => game.currentChapter)
+const resumeChapter = computed(() => (game.resume ? chapterById(game.resume.chapter) : null))
+const endingIcon = { gold: 'emoji_events', silver: 'military_tech', bronze: 'flag' }
+const certBusy = ref(false)
+async function saveCert () {
+  certBusy.value = true
+  try {
+    await downloadCertificate({
+      lang: locale.value, name: game.name, game: fmt('{game}', game, locale.value), score: game.finalScore,
+      quizPct: game.quizTotals.pct, tasks: game.tasksSolved, achievements: game.achievements.length, endings: game.endings.length
+    })
+  } finally { certBusy.value = false }
+}
 const node = computed(() => game.currentNode)
 const sceneHeight = computed(() => ($q.screen.lt.sm ? '220px' : $q.screen.lt.md ? '300px' : '360px'))
 const visual = computed(() => {

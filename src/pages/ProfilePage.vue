@@ -50,6 +50,19 @@
         </div>
 
         <div class="node-card q-mt-md">
+          <div class="card-title">{{ t('profile.endings') }} · {{ game.endings.length }}/3</div>
+          <div class="endings-grid">
+            <div v-for="e in endingList" :key="e.tier" class="ending-card" :class="[e.tier, { on: game.endings.includes(e.tier) }]">
+              <q-icon :name="game.endings.includes(e.tier) ? e.icon : 'lock'" size="30px" />
+              <div class="ending-name">{{ game.endings.includes(e.tier) ? L(e.name) : '???' }}</div>
+              <div class="ending-hint">{{ L(e.hint) }}</div>
+            </div>
+          </div>
+          <q-btn v-if="game.endings.length" class="q-mt-md" unelevated rounded no-caps color="secondary" icon="download"
+                 :label="t('play.downloadCert')" :loading="certBusy" @click="saveCert" />
+        </div>
+
+        <div class="node-card q-mt-md">
           <div class="card-title">{{ t('profile.settings') }}</div>
           <q-list>
             <q-item tag="label" v-ripple>
@@ -101,6 +114,7 @@ import { useGameStore, STAT_META } from 'stores/game'
 import { useSettingsStore } from 'stores/settings'
 import { achievements } from 'src/content/achievements'
 import { chapters, L as Lx, fmt } from 'src/content'
+import { downloadCertificate } from 'src/utils/certificate'
 
 const { t, locale } = useI18n()
 const $q = useQuasar()
@@ -109,6 +123,22 @@ const settings = useSettingsStore()
 const L = o => Lx(o, locale.value)
 const fmtx = s => fmt(s, game, locale.value)
 const fileInput = ref(null)
+
+const endingList = [
+  { tier: 'gold', icon: 'emoji_events', name: { bg: 'Наградата на публиката', en: 'The Audience Award' }, hint: { bg: 'Силен проект, много знания и почти безгрешен финален тест.', en: 'A strong project, lots of knowledge and a near-perfect final exam.' } },
+  { tier: 'silver', icon: 'military_tech', name: { bg: 'Опашката до щанда', en: 'The queue at the booth' }, hint: { bg: 'Добър проект или добър финален тест.', en: 'A good project or a good final exam.' } },
+  { tier: 'bronze', icon: 'flag', name: { bg: 'Ниво 1', en: 'Level 1' }, hint: { bg: 'Твърде много купони, твърде малко работа.', en: 'Too many parties, too little work.' } }
+]
+const certBusy = ref(false)
+async function saveCert () {
+  certBusy.value = true
+  try {
+    await downloadCertificate({
+      lang: locale.value, name: game.name || '—', game: fmt('{game}', game, locale.value), score: game.finalScore,
+      quizPct: game.quizTotals.pct, tasks: game.tasksSolved, achievements: game.achievements.length, endings: game.endings.length
+    })
+  } finally { certBusy.value = false }
+}
 
 const chaptersWithQuiz = computed(() => chapters.flatMap(ch => Object.values(ch.nodes).filter(n => n.type === 'quiz').map(n => ({ key: n.key, title: `${ch.num}. ${L(ch.title)}` }))))
 

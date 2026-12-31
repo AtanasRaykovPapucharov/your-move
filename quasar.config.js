@@ -44,10 +44,10 @@ export default defineConfig((/* ctx */) => {
       },
       lang: 'bg',
       iconSet: 'material-icons',
-      plugins: ['Dark', 'Notify', 'Dialog', 'LocalStorage']
+      plugins: ['Dark', 'Notify', 'Dialog']
     },
 
-    animations: ['fadeIn', 'fadeOut', 'fadeInUp', 'zoomIn', 'bounceIn'],
+    animations: ['bounceIn'],
 
     pwa: {},
     capacitor: { hideSplashscreen: true },
